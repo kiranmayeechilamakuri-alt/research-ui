@@ -9,10 +9,281 @@ body,
 #root {
   width: 100%;
   height: 100%;
-  background: #f5f7fb;
+  background: #6c6c6c;
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 }
 
 body {
   color: #1f2937;
+}
+
+/* ---------- Markdown Lists ---------- */
+
+.markdown-content ul {
+    list-style-type: disc;
+    padding-left: 1.8rem;
+    margin: 1rem 0;
+}
+
+.markdown-content ol {
+    padding-left: 1.8rem;
+    margin: 1rem 0;
+}
+
+.markdown-content li {
+    margin-bottom: 14px;
+    line-height: 1.9;
+    color: #374151;
+}
+
+.markdown-content li::marker {
+    color: #2563EB;
+    font-size: 1.15rem;
+    font-weight: bold;
+}
+
+
+/* Main content wrapper */
+
+.page-section {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    margin-bottom: 32px;
+}
+
+/* Uniform card spacing */
+
+.page-card {
+    border-radius: 24px;
+}
+
+/* Standard section spacing */
+
+.section-gap {
+    margin-top: 32px;
+}
+
+/* ===========================================================
+   Markdown Styling
+=========================================================== */
+
+.markdown-content {
+    color: #374151;
+    font-size: 17px;
+    line-height: 1.9;
+}
+
+/* Paragraphs */
+
+.markdown-content p {
+    margin-bottom: 18px;
+}
+
+/* Lists */
+
+.markdown-content ul,
+.markdown-content ol {
+    padding-left: 1.8rem;
+    margin: 18px 0;
+}
+
+.markdown-content li {
+    margin-bottom: 14px;
+    line-height: 1.9;
+}
+
+/* Blue bullets */
+
+.markdown-content li::marker {
+    color: #2563EB;
+    font-size: 18px;
+}
+
+/* H3 (Paper titles) */
+
+.markdown-content h3 {
+    margin-top: 28px;
+    margin-bottom: 14px;
+
+    font-size: 30px;
+
+    font-weight: 700;
+
+    color: #111827;
+}
+
+/* H4 */
+
+.markdown-content h4 {
+    margin-top: 18px;
+    margin-bottom: 10px;
+
+    font-size: 22px;
+}
+
+/* Bold */
+
+.markdown-content strong {
+
+    color: #111827;
+
+    font-weight: 700;
+
+}
+
+.icon-heading {
+  display: flex;              /* side by side */
+  align-items: center;        /* vertical alignment */
+  gap: 12px;                  /* spacing between icon and text */
+}
+
+.icon-heading svg {
+  width: 24px;
+  height: 24px;
+  color: #1976d2;             /* optional: primary blue */
+}
+
+.icon-heading h4 {
+  margin: 0;                  /* remove default heading margin */
+  font-weight: 700;
+}
+
+.markdown-content {
+
+    font-size:17px;
+
+    line-height:1.9;
+
+    color:#374151;
+
+}
+
+.markdown-content p{
+
+    margin-bottom:18px;
+
+}
+
+.markdown-content ul{
+
+    padding-left:28px;
+
+    margin-bottom:18px;
+
+}
+
+.markdown-content li{
+
+    margin-bottom:12px;
+
+}
+
+.markdown-content li::marker{
+
+    color:hsl(0, 0%, 25%);
+
+    font-size:18px;
+
+}
+
+.markdown-content h3{
+
+    margin-top:28px;
+
+    margin-bottom:16px;
+
+    font-size:28px;
+
+    font-weight:700;
+
+}
+
+.markdown-content strong{
+
+    color:#111827;
+
+    font-weight:700;
+
+}
+
+.markdown-content p {
+    margin-bottom: 18px;
+    line-height: 2;
+}
+
+.markdown-content ul,
+.markdown-content ol {
+    padding-left: 28px;
+    margin: 16px 0;
+}
+
+.markdown-content li {
+    margin-bottom: 10px;
+    line-height: 1.8;
+}
+
+.markdown-content h1,
+.markdown-content h2,
+.markdown-content h3,
+.markdown-content h4 {
+    margin-top: 24px;
+    margin-bottom: 12px;
+    font-weight: 700;
+}
+
+.markdown-content strong {
+    font-weight: 700;
+}
+
+/* =========================================
+   Report Section Cards
+========================================= */
+
+.report-card {
+    position: relative;
+    overflow: hidden;
+
+    margin-bottom: 32px;
+
+    border-radius: 16px;
+
+    background: #FCFCFD;
+
+    border: 1px solid #E5E7EB;
+
+    transition: all .25s ease;
+}
+
+.report-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(0,0,0,.12);
+}
+
+.report-card::before {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    top: 0;
+    bottom: 0;
+
+    width: 6px;
+}
+
+.report-blue::before {
+    background: #2563EB;
+}
+
+.report-purple::before {
+    background: #7C3AED;
+}
+
+.report-orange::before {
+    background: #EA580C;
+}
+
+.report-green::before {
+    background: #16A34A;
 }

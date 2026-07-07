@@ -1,7 +1,11 @@
 import { useState } from "react";
+import { Box, Container } from "@mui/material";
 
 import Header from "../components/Header";
 import ResearchSetup from "../components/ResearchSetup";
+import DashboardCards from "../components/DashboardCards";
+import ResultTabs from "../components/ResultTabs";
+import ChatPanel from "../components/ChatPanel";
 
 function Home() {
 
@@ -9,37 +13,38 @@ function Home() {
 
   return (
     <>
-
       <Header />
 
-      <ResearchSetup
-        setResult={setResult}
-      />
+      <Container
+        maxWidth={false}
+        sx={{
+          maxWidth: "1280px",
+          mx: "auto",
+          py: 4,
+        }}
+      >
 
-      {result && (
+        <Box className="page-section">
+          <ResearchSetup setResult={setResult} />
+        </Box>
 
-        <div style={{ padding: "30px" }}>
+        {result && (
+          <>
+            <Box className="page-section">
+              <DashboardCards result={result} />
+            </Box>
 
-          <h2>Literature Review</h2>
+            <Box className="page-section">
+              <ResultTabs result={result} />
+            </Box>
 
-          <p>{result.literature_review}</p>
+            <Box className="page-section">
+              <ChatPanel />
+            </Box>
+          </>
+        )}
 
-          <hr />
-
-          <h2>Cross Paper Analysis</h2>
-
-          <p>{result.cross_paper_analysis}</p>
-
-          <hr />
-
-          <h2>Research Gaps</h2>
-
-          <p>{result.research_gaps}</p>
-
-        </div>
-
-      )}
-
+      </Container>
     </>
   );
 }
