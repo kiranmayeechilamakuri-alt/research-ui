@@ -3,13 +3,15 @@ import api from "../api/api";
 
 import {
   Box,
-  Button,
   CircularProgress,
+  IconButton,
   Paper,
   Stack,
   TextField,
   Typography,
 } from "@mui/material";
+
+import SendRoundedIcon from "@mui/icons-material/SendRounded";
 
 function ChatPanel() {
 
@@ -21,7 +23,7 @@ function ChatPanel() {
 
   const askQuestion = async () => {
 
-    if (question.trim() === "") return;
+    if (!question.trim()) return;
 
     const userMessage = {
       role: "user",
@@ -30,38 +32,41 @@ function ChatPanel() {
 
     setMessages((prev) => [...prev, userMessage]);
 
+    const currentQuestion = question;
+
+    setQuestion("");
+
     setLoading(true);
 
     try {
 
-      const response = await api.post("/ask", {
-        question: question,
+      const response = await api.post("/chat", {
+        question: currentQuestion,
       });
-
-      const assistantMessage = {
-        role: "assistant",
-        content: response.data.answer,
-      };
-
-      setMessages((prev) => [...prev, assistantMessage]);
-
-    } catch (err) {
 
       setMessages((prev) => [
         ...prev,
         {
           role: "assistant",
-          content: "Unable to contact backend.",
+          content: response.data.answer,
         },
       ]);
 
+    } catch (err) {
+
       console.error(err);
+
+      setMessages((prev) => [
+        ...prev,
+        {
+          role: "assistant",
+          content: "⚠️ Unable to contact backend.",
+        },
+      ]);
 
     } finally {
 
       setLoading(false);
-
-      setQuestion("");
 
     }
 
@@ -69,39 +74,49 @@ function ChatPanel() {
 
   return (
 
-    <Paper
-      elevation={2}
+    <Box
       sx={{
-        m: 4,
-        p: 3,
-        borderRadius: 3,
+        height: "100%",
+        display: "flex",
+        flexDirection: "column",
       }}
     >
 
-      <Typography
-        variant="h5"
-        fontWeight="bold"
-        mb={3}
-      >
-        💬 Ask Research Assistant
-      </Typography>
+      {/* Chat Messages */}
 
       <Box
         sx={{
-          minHeight: 350,
-          maxHeight: 500,
+          flex: 1,
           overflowY: "auto",
-          mb: 3,
+          p: 2,
+          bgcolor: "#FAFBFC",
         }}
       >
 
         {messages.length === 0 && (
 
-          <Typography color="text.secondary">
+          <Box
+            sx={{
+              textAlign: "center",
+              mt: 5,
+            }}
+          >
 
-            Ask any question about the indexed papers.
+            <Typography
+              variant="body1"
+              fontWeight={600}
+            >
+              👋 Welcome!
+            </Typography>
 
-          </Typography>
+            <Typography
+              color="text.secondary"
+              mt={1}
+            >
+              Ask me anything about the indexed research papers.
+            </Typography>
+
+          </Box>
 
         )}
 
@@ -115,33 +130,45 @@ function ChatPanel() {
                 msg.role === "user"
                   ? "flex-end"
                   : "flex-start",
-
               mb: 2,
             }}
           >
 
             <Paper
+              elevation={0}
               sx={{
-                p: 2,
-                maxWidth: "75%",
+                maxWidth: "80%",
+
+                px: 2,
+
+                py: 1.5,
+
+                borderRadius: 3,
+
                 bgcolor:
                   msg.role === "user"
-                    ? "#1976d2"
-                    : "#f5f5f5",
+                    ? "#2563EB"
+                    : "#FFFFFF",
 
                 color:
                   msg.role === "user"
-                    ? "white"
-                    : "black",
+                    ? "#FFFFFF"
+                    : "#111827",
 
-                borderRadius: 3,
+                border:
+                  msg.role === "assistant"
+                    ? "1px solid #E5E7EB"
+                    : "none",
               }}
             >
 
-              <Typography>
-
+              <Typography
+                sx={{
+                  whiteSpace: "pre-wrap",
+                  lineHeight: 1.7,
+                }}
+              >
                 {msg.content}
-
               </Typography>
 
             </Paper>
@@ -152,44 +179,96 @@ function ChatPanel() {
 
         {loading && (
 
-          <CircularProgress />
+          <Stack
+            direction="row"
+            spacing={2}
+            alignItems="center"
+          >
+
+            <CircularProgress size={20} />
+
+            <Typography
+              color="text.secondary"
+            >
+              Research Agent is thinking...
+            </Typography>
+
+          </Stack>
 
         )}
 
       </Box>
 
-      <Stack
-        direction="row"
-        spacing={2}
+      {/* Bottom Input */}
+
+      <Box
+        sx={{
+          p: 2,
+          borderTop: "1px solid #E5E7EB",
+          bgcolor: "#FFFFFF",
+        }}
       >
 
-        <TextField
-          fullWidth
-          placeholder="Ask about the research..."
-          value={question}
-          onChange={(e) => setQuestion(e.target.value)}
-          onKeyDown={(e) => {
-
-            if (e.key === "Enter") {
-
-              askQuestion();
-
-            }
-
-          }}
-        />
-
-        <Button
-          variant="contained"
-          onClick={askQuestion}
-          disabled={loading}
+        <Stack
+          direction="row"
+          spacing={1}
         >
-          Send
-        </Button>
 
-      </Stack>
+          <TextField
+            fullWidth
+            size="small"
+            placeholder="Ask anything about the research..."
 
-    </Paper>
+            value={question}
+
+            onChange={(e) => setQuestion(e.target.value)}
+
+            onKeyDown={(e) => {
+
+              if (e.key === "Enter") {
+
+                askQuestion();
+
+              }
+
+            }}
+
+            sx={{
+              "& .MuiOutlinedInput-root": {
+                borderRadius: "30px",
+              },
+            }}
+
+          />
+
+          <IconButton
+            color="primary"
+            onClick={askQuestion}
+            disabled={loading}
+            sx={{
+              bgcolor: "#2563EB",
+
+              color: "white",
+
+              "&:hover": {
+                bgcolor: "#1D4ED8",
+              },
+
+              width: 46,
+
+              height: 46,
+            }}
+          >
+
+            <SendRoundedIcon />
+
+          </IconButton>
+
+        </Stack>
+
+      </Box>
+
+    </Box>
 
   );
 

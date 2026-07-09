@@ -10,6 +10,7 @@ import {
 
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import DescriptionIcon from "@mui/icons-material/Description";
+import CitationFormats from "./CitationFormats";
 
 function ReferenceExplorer({ papers }) {
 

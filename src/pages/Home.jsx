@@ -5,7 +5,7 @@ import Header from "../components/Header";
 import ResearchSetup from "../components/ResearchSetup";
 import DashboardCards from "../components/DashboardCards";
 import ResultTabs from "../components/ResultTabs";
-import ChatPanel from "../components/ChatPanel";
+import FloatingChat from "../components/FloatingChat";
 
 function Home() {
 
@@ -24,10 +24,12 @@ function Home() {
         }}
       >
 
+        {/* Research Setup */}
         <Box className="page-section">
           <ResearchSetup setResult={setResult} />
         </Box>
 
+        {/* Results */}
         {result && (
           <>
             <Box className="page-section">
@@ -37,14 +39,16 @@ function Home() {
             <Box className="page-section">
               <ResultTabs result={result} />
             </Box>
-
-            <Box className="page-section">
-              <ChatPanel />
-            </Box>
           </>
         )}
 
       </Container>
+
+      {/* Floating AI Assistant */}
+      {result && (
+        <FloatingChat />
+      )}
+
     </>
   );
 }
