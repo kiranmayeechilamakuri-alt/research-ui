@@ -14,6 +14,7 @@ import LiteratureReview from "./LiteratureReview";
 import CrossPaperAnalysis from "./CrossPaperAnalysis";
 import ResearchGaps from "./ResearchGaps";
 import ReferenceExplorer from "./ReferenceExplorer";
+import CitationFormats from "./CitationFormats";
 
 function ResultTabs({ result }) {
 
@@ -43,11 +44,9 @@ function ResultTabs({ result }) {
       >
 
         <Tab label="📚 Literature Review" />
-
         <Tab label="🧠 Cross Paper" />
-
         <Tab label="💡 Research Gaps" />
-
+        <Tab label="📑 CITATIONS" />
         <Tab label="📖 References" />
 
       </Tabs>
@@ -79,6 +78,10 @@ function ResultTabs({ result }) {
 
         )}
 
+      {value === 3 && (
+          <CitationFormats papers={result.papers} />
+      )}
+
         {/* {value === 3 && (
 
             result.papers.map((paper) => (
@@ -92,7 +95,7 @@ function ResultTabs({ result }) {
 
         )} */}
 
-        {value === 3 && (
+        {value === 4 && (
 
           <ReferenceExplorer
             papers={result.papers}

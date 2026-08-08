@@ -10,7 +10,16 @@ import {
 
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import DescriptionIcon from "@mui/icons-material/Description";
-import CitationFormats from "./CitationFormats";
+
+const sourceColor = {
+    "arXiv": "error",
+    "Europe PMC": "success",
+    "PubMed": "info",
+    "OpenAlex": "secondary",
+    "CORE": "warning",
+    "Crossref": "default",
+    "Semantic Scholar": "primary"
+};
 
 function ReferenceExplorer({ papers }) {
 
@@ -82,27 +91,27 @@ function ReferenceExplorer({ papers }) {
 
                     sx={{
 
-              mb: 4,
+                        mb: 4,
 
-              borderRadius: 4,
+                        borderRadius: 4,
 
-              borderLeft: "8px solid #7C3AED",
+                        borderLeft: "8px solid #7C3AED",
 
-              border: "1px solid #E5E7EB",
+                        border: "1px solid #E5E7EB",
 
-              overflow: "hidden",
+                        overflow: "hidden",
 
-              transition: ".25s",
+                        transition: ".25s",
 
-              "&:hover": {
+                        "&:hover": {
 
-                transform: "translateY(-3px)",
+                            transform: "translateY(-3px)",
 
-                boxShadow: 5,
+                            boxShadow: 5,
 
-              },
+                        },
 
-            }}
+                    }}
 
                 >
 
@@ -134,7 +143,6 @@ function ReferenceExplorer({ papers }) {
                         <Typography
                             color="text.secondary"
                             mb={2}
-                            sx={{ fontFamily: "Segoe UI, Tahoma, Geneva, Verdana, sans-serif", marginLeft: 5 }}
                         >
 
                             {paper.authors.join(", ")}
@@ -145,25 +153,44 @@ function ReferenceExplorer({ papers }) {
                             direction="row"
                             spacing={1}
                             mb={2}
-                            sx={{ fontFamily: "Segoe UI, Tahoma, Geneva, Verdana, sans-serif", marginLeft: 4.5, marginTop: 2, marginBottom: 2  }}
+                            flexWrap="wrap"
+                            useFlexGap
                         >
 
                             <Chip
                                 label={paper.published}
+                                color="default"
+                                size="small"
+                            />
+
+                            <Chip
+                                label={paper.source}
+                                color="primary"
+                                variant="outlined"
+                                size="small"
                             />
 
                             <Chip
                                 label={paper.paper_id}
+                                variant="outlined"
+                                size="small"
                             />
+
+                            {paper.citation_count > 0 && (
+                                <Chip
+                                    label={`${paper.citation_count} Citations`}
+                                    color="success"
+                                    variant="outlined"
+                                    size="small"
+                                />
+                            )}
 
                         </Stack>
 
                         <Typography
                             sx={{
                                 lineHeight: 1.9,
-                                mb: 3,
-                                fontFamily: "Segoe UI, Tahoma, Geneva, Verdana, sans-serif",
-                                marginLeft: 5,
+                                mb: 3
                             }}
                         >
 
@@ -172,20 +199,14 @@ function ReferenceExplorer({ papers }) {
                         </Typography>
 
                         <Button
-
                             variant="contained"
-
-                            href={`https://arxiv.org/abs/${paper.paper_id}`}
-
+                            href={paper.pdf_url || paper.url}
                             target="_blank"
-
+                            rel="noopener noreferrer"
                             startIcon={<OpenInNewIcon />}
-                            sx={{ fontFamily: "Segoe UI, Tahoma, Geneva, Verdana, sans-serif", marginLeft: 5 }}
-
+                            disabled={!paper.pdf_url && !paper.url}
                         >
-
                             View Paper
-
                         </Button>
 
                     </CardContent>
